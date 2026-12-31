@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Agricultural Design System - Earth-tones with modern agricultural aesthetics 
+All colors MUST be HSL for consistency.
+*/
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 48 20% 97%;
+    --foreground: 120 15% 15%;
+
+    /* Card system */
+    --card: 0 0% 100%;
+    --card-foreground: 120 15% 15%;
+
+    /* Popover system */
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 15% 15%;
+
+    /* Primary - Deep Forest Green */
+    --primary: 125 60% 25%;
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 125 60% 30%;
+
+    /* Secondary - Warm Earth Brown */
+    --secondary: 35 25% 85%;
+    --secondary-foreground: 35 60% 20%;
+
+    /* Muted tones */
+    --muted: 45 15% 92%;
+    --muted-foreground: 120 8% 45%;
+
+    /* Accent - Sky Blue for weather/water elements */
+    --accent: 200 80% 92%;
+    --accent-foreground: 200 90% 25%;
+
+    /* Success - Fresh Green for healthy crops */
+    --success: 115 55% 45%;
+    --success-foreground: 0 0% 98%;
+
+    /* Warning - Amber for alerts */
+    --warning: 45 90% 60%;
+    --warning-foreground: 45 90% 15%;
+
+    /* Destructive - Red for diseases/problems */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border and inputs */
+    --border: 120 15% 85%;
+    --input: 120 15% 90%;
+    --ring: 125 60% 25%;
+
+    /* Agricultural gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(125 60% 25%), hsl(125 60% 35%));
+    --gradient-earth: linear-gradient(180deg, hsl(35 40% 70%), hsl(35 35% 60%));
+    --gradient-sky: linear-gradient(180deg, hsl(200 70% 85%), hsl(200 60% 75%));
+    --gradient-hero: linear-gradient(135deg, hsl(125 60% 25%) 0%, hsl(120 55% 30%) 50%, hsl(115 50% 35%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px hsl(120 15% 15% / 0.08);
+    --shadow-medium: 0 4px 16px hsl(120 15% 15% / 0.12);
+    --shadow-strong: 0 8px 32px hsl(120 15% 15% / 0.16);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark agricultural theme */
+    --background: 120 15% 8%;
+    --foreground: 45 15% 95%;
+
+    --card: 120 15% 12%;
+    --card-foreground: 45 15% 95%;
+
+    --popover: 120 15% 12%;
+    --popover-foreground: 45 15% 95%;
+
+    --primary: 125 50% 45%;
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 125 50% 50%;
+
+    --secondary: 35 20% 20%;
+    --secondary-foreground: 35 25% 80%;
+
+    --muted: 120 10% 18%;
+    --muted-foreground: 120 8% 65%;
+
+    --accent: 200 60% 25%;
+    --accent-foreground: 200 80% 90%;
+
+    --success: 115 50% 50%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 45 85% 65%;
+    --warning-foreground: 45 90% 15%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 120 15% 22%;
+    --input: 120 15% 18%;
+    --ring: 125 50% 45%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
