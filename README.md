@@ -1,6 +1,6 @@
-# AVANI — AI-Powered Smart Agriculture Platform
+# AVANI - AI-Powered Smart Agriculture Platform
 
-AVANI is a full-stack precision agriculture web application combining satellite NDVI analysis (Sentinel-2 & Sentinel-3), crop image diagnostics, weather monitoring, IoT sensor views, agricultural advisory, and an AI assistant.
+AVANI is a full-stack precision agriculture web application combining satellite NDVI analysis (Sentinel-2 & Sentinel-3), crop image diagnostics, weather monitoring, IoT sensor views, agricultural advisory and an AI assistant.
 
 ## Features
 
