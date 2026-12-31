@@ -1,0 +1,177 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Avani AI Farm API",
+    "version": "1.0.0",
+    "description": "Backend API for NDVI processing, image analysis, and chatbot proxy."
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:5001", "description": "Local server" }
+  ],
+  "paths": {
+    "/s2/ndvi": {
+      "post": {
+        "summary": "Compute NDVI from Sentinel-2 via Sentinel Hub",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "coordinates": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+                  "startDate": { "type": "string", "example": "2023-01-01" },
+                  "endDate": { "type": "string", "example": "2023-01-10" }
+                },
+                "required": ["coordinates", "startDate", "endDate"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "NDVI statistics and optional image",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Sentinel3Response" } } }
+          },
+          "400": { "description": "Invalid input" },
+          "500": { "description": "Processing error" }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Health" } } } }
+        }
+      }
+    },
+    "/sentinel3/analyze": {
+      "post": {
+        "summary": "Run Sentinel-3 NDVI analysis",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Sentinel3Request" } }
+          }
+        },
+        "responses": {
+          "200": { "description": "Analysis results", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Sentinel3Response" } } } },
+          "400": { "description": "Invalid input" },
+          "500": { "description": "Processing error" }
+        }
+      }
+    },
+    "/sentinel3/result": {
+      "get": {
+        "summary": "Get last Sentinel-3 analysis result",
+        "responses": {
+          "200": { "description": "Last result", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Sentinel3Response" } } } },
+          "404": { "description": "No data" }
+        }
+      }
+    },
+    "/analyze": {
+      "post": {
+        "summary": "Analyze an image or NIR/Red/Green bands",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": { "type": "string", "format": "binary", "description": "Single RGB image" },
+                  "nir": { "type": "string", "format": "binary" },
+                  "red": { "type": "string", "format": "binary" },
+                  "green": { "type": "string", "format": "binary" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Analysis payload from Python", "content": { "application/json": { "schema": { "type": "object" } } } },
+          "400": { "description": "Invalid upload" },
+          "500": { "description": "Processing error" }
+        }
+      }
+    },
+    "/chat": {
+      "post": {
+        "summary": "Chatbot proxy to Hugging Face (or echo)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ChatRequest" } }
+          }
+        },
+        "responses": {
+          "200": { "description": "Reply", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ChatResponse" } } } },
+          "500": { "description": "Upstream error" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "properties": { "ok": { "type": "boolean" } },
+        "required": ["ok"]
+      },
+      "Sentinel3Request": {
+        "type": "object",
+        "properties": {
+          "coordinates": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2 }, "description": "Array of [lng, lat] pairs forming a polygon" },
+          "startDate": { "type": "string", "example": "2024-01-01" },
+          "endDate": { "type": "string", "example": "2024-01-31" }
+        },
+        "required": ["coordinates", "startDate", "endDate"]
+      },
+      "Sentinel3Response": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "object",
+            "properties": {
+              "mean_ndvi": { "type": "number" },
+              "min_ndvi": { "type": "number" },
+              "max_ndvi": { "type": "number" },
+              "healthy_percentage": { "type": "number" },
+              "stress_score": { "type": "number" }
+            }
+          },
+          "plots": {
+            "type": "object",
+            "properties": {
+              "ndvi_image": { "type": "string", "nullable": true, "description": "data URL of NDVI image" }
+            }
+          }
+        }
+      },
+      "ChatMessage": {
+        "type": "object",
+        "properties": {
+          "role": { "type": "string", "enum": ["user", "assistant"] },
+          "content": { "type": "string" }
+        },
+        "required": ["role", "content"]
+      },
+      "ChatRequest": {
+        "type": "object",
+        "properties": {
+          "messages": { "type": "array", "items": { "$ref": "#/components/schemas/ChatMessage" } }
+        },
+        "required": ["messages"]
+      },
+      "ChatResponse": {
+        "type": "object",
+        "properties": { "reply": { "type": "string" } },
+        "required": ["reply"]
+      }
+    }
+  }
+}
+
+
